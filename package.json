@@ -1,0 +1,46 @@
+{
+  "name": "lighting-talk-example",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:push": "drizzle-kit push",
+    "db:studio": "drizzle-kit studio",
+    "slides": "slidev",
+    "slides:build": "slidev build",
+    "slides:export": "slidev export"
+  },
+  "dependencies": {
+    "@hookform/resolvers": "5.2.2",
+    "@libsql/client": "^0.17.0",
+    "@tanstack/react-query": "5.90.20",
+    "@trpc/client": "11.8.1",
+    "@trpc/next": "11.8.1",
+    "@trpc/react-query": "11.8.1",
+    "@trpc/server": "11.8.1",
+    "drizzle-orm": "1.0.0-beta.15-859cf75",
+    "next": "16.1.5",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "react-hook-form": "7.71.1",
+    "zod": "4.3.6"
+  },
+  "devDependencies": {
+    "@slidev/cli": "52.12.0",
+    "@slidev/theme-default": "0.25.0",
+    "@tailwindcss/postcss": "^4.2.0",
+    "@types/node": "^20.19.33",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "drizzle-kit": "1.0.0-beta.15-859cf75",
+    "eslint": "^9.39.2",
+    "eslint-config-next": "16.1.5",
+    "tailwindcss": "^4.2.0",
+    "typescript": "^5.9.3"
+  }
+}
