@@ -4,7 +4,9 @@ import { z } from "zod";
 
 // Auto-generate Zod schemas from Drizzle table
 export const insertGuestbookEntrySchema = createInsertSchema(
-  guestbookEntries, 
+  guestbookEntries,
+  // For internationalization, we can provide custom error messages using zod error maps
+  // or just set the locale, e.g. z.config(de())
   { message: (schema) => schema.min(50) }
 );
 
