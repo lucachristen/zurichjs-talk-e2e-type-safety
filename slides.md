@@ -20,55 +20,26 @@ mdc: true
 # One Schema to Rule Them All
 ## End-to-End Type Safety with Drizzle, Zod and tRPC
 
-**Luca Christen** · ZurichJS February 2026
+ZurichJS February 2026
 
----
-layout: center
----
-
-# My Currently Favorite Stack 🚀
-
-For building full-stack applications in **Next.js**
-
-<v-clicks>
-
-- 🗄️ **Drizzle** - TypeScript ORM
-- 🦸 **Zod** - TypeScript-first schema validation with static type inference
-- ⚡ **tRPC** - End-to-end type-safe APIs
-
-</v-clicks>
-
-<!-- 
-  - drizzle-zod was just integrated into Drizzle 3 weeks ago
-  - This also works with TanStack Start
-  - tRPC routes can also be called on the server
-  - TanStack Query can easily handle optimistic updates and for simple apps 
-    even eliminate the need for state management
--->
+**Luca Christen** · Senior Software Engineer @ Pixel Plus AG 
 
 ---
 layout: center
 class: text-center
 ---
 
-# How It Works
-## Small example based on a guestbook
+# How it works
+Small example based on a guestbook
 
----
-layout: center
-class: text-center
----
-
-# The Flow
-
-<div class="text-2xl font-mono text-center space-y-6 mt-12">
-  <div>🗄️ <span class="text-blue-400">Drizzle Schema</span></div>
-  <div>⬇️</div>
-  <div>🔧 <span class="text-green-400">drizzle-zod</span> <span class="text-gray-400 text-lg">(infer Zod schemas)</span></div>
-  <div>⬇️</div>
-  <div>⚡ <span class="text-purple-400">tRPC with TanStack Query</span> <span class="text-gray-400 text-lg">(type-safe API)</span></div>
-  <div>⬇️</div>
-  <div>📝 <span class="text-orange-400">React Hook Form</span> <span class="text-gray-400 text-lg">(validated forms)</span></div>
+<div class="text-2xl font-mono text-center space-y-6 mt-4">
+  <div v-click>🗄️ <span class="text-blue-400">Define Database Schema with Drizzle</span> <span class="text-gray-400 text-lg">(TypeScript ORM)</span></div>
+  <div v-click>⬇️</div>
+  <div v-click>🔧 <span class="text-green-400">Infer Zod schemas with drizzle-zod</span> <span class="text-gray-400 text-lg">(validation)</span></div>
+  <div v-click>⬇️</div>
+  <div v-click>⚡ <span class="text-purple-400">tRPC with TanStack Query</span> <span class="text-gray-400 text-lg">(type-safe API)</span></div>
+  <div v-click>⬇️</div>
+  <div v-click>📝 <span class="text-orange-400">React Hook Form</span> <span class="text-gray-400 text-lg">(validated forms)</span></div>
 </div>
 
 ---
@@ -92,7 +63,9 @@ Note the length constraints and default values.
 
 # Infer Zod Schemas with drizzle-zod
 
-```ts {all|3}
+```ts {all|5}
+import { createInsertSchema } from "drizzle-orm/zod";
+
 const insertGuestbookEntrySchema = createInsertSchema(
   guestbookEntries,
   { message: (schema) => schema.min(50) }
@@ -103,6 +76,7 @@ const insertGuestbookEntrySchema = createInsertSchema(
 <code>createInsertSchema</code> picks up constraints from Drizzle automatically (length, optional fields).<br />
 You can extend or replace constraints if needed.
 </div>
+
 ---
 
 # Define tRPC Routes
@@ -121,42 +95,28 @@ const guestbookRouter = router({
 ```
 
 <div class="mt-4 text-xl">
-Inputs are validated against the Zod schemas before the mutation runs. <br />
+Inputs are validated against the Zod schemas before the mutation runs.
 </div>
 
 ---
 
-# Use tRPC queries with TanStack Query
+# Type-Safe Frontend
 
-```ts {1-2|4-5}
-const { data } = trpc.guestbook.getAll.useQuery();
+```ts {all|1-2|4-5|7-8|10}
+const { data } = trpc.guestbook.getAllEntries.useQuery();
 //      ^? { id: number; name: string; message: string; ... }[]
 
 const create = trpc.guestbook.createEntry.useMutation();
 create.mutate({ name: "Alice", message: "Hello!" });
+
+const formSchema = insertGuestbookEntrySchema
+  .omit({ id: true, createdAt: true });
+
+const form = useForm({ resolver: zodResolver(formSchema) });
 ```
 
 <div class="mt-4 text-xl">
-Return and input types are inferred from tRPC routes.
-</div>
-
----
-
-# Use Zod Schemas in React Hook Form
-
-```ts {1-4|6-8}
-const formSchema = insertGuestbookEntrySchema.omit({
-  id: true, 
-  createdAt: true
-});
-
-const form = useForm({
-  resolver: zodResolver(formSchema),
-});
-```
-
-<div class="mt-8 text-xl">
-Reuse the same schema for server-side and client-side validation.
+Return and input types are inferred. Same Zod schema validates on client and server.
 </div>
 
 ---
